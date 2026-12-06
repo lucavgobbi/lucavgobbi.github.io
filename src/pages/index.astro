@@ -2,18 +2,18 @@
 import PostList from "../components/PostList.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
 import { projects } from "../data/projects";
+import { site } from "../data/site";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getPublishedPosts } from "../lib/posts";
 
 const latest = (await getPublishedPosts()).slice(0, 5);
 const featured = projects.filter((project) => project.featured);
-const description = "I build software and write about what I learn along the way.";
 ---
-<SiteLayout title="Luca Gobbi" description={description}>
+<SiteLayout title={site.name} description={site.description}>
   <section class="hero" aria-labelledby="intro">
     <div class="hero-copy">
-      <h1 id="intro">Luca Gobbi<span aria-hidden="true">.</span></h1>
-      <p>{description}</p>
+      <h1 id="intro">{site.name}<span aria-hidden="true">.</span></h1>
+      <p>{site.description}</p>
     </div>
   </section>
 

@@ -1,4 +1,6 @@
 ---
+import { site } from "../data/site";
+
 const links = [
   { href: "/", label: "Home" },
   { href: "/posts/", label: "Posts" },
@@ -10,9 +12,9 @@ const { pathname } = Astro.url;
 ---
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/" aria-label="Luca Gobbi, home">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
       <img src="/favicon.svg" width="34" height="34" alt="" />
-      <span>Luca Gobbi</span>
+      <span>{site.name}</span>
     </a>
     <nav aria-label="Main navigation">
       {links.map(({ href, label }) => {
