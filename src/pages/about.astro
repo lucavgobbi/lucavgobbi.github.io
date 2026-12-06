@@ -1,5 +1,6 @@
 ---
 import { Content, frontmatter } from "../content/pages/about.md";
+import { site } from "../data/site";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
 const { title, description } = frontmatter;
@@ -11,6 +12,18 @@ const { title, description } = frontmatter;
     </header>
     <div class="prose">
       <Content />
+      {site.social.length > 0 && (
+        <p>
+          {"Find me on "}
+          {site.social.map(({ label, url }, index) => (
+            <>
+              {index > 0 && (index === site.social.length - 1 ? " and " : ", ")}
+              <a href={url} rel="me noopener">{label}</a>
+            </>
+          ))}
+          {"."}
+        </p>
+      )}
     </div>
   </article>
 </SiteLayout>
