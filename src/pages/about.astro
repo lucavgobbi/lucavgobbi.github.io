@@ -1,0 +1,16 @@
+---
+import { Content, frontmatter } from "../content/pages/about.md";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const { title, description } = frontmatter;
+---
+<SiteLayout title={title} description={description}>
+  <article class="article">
+    <header class="page-heading">
+      <h1>{title}</h1>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</SiteLayout>

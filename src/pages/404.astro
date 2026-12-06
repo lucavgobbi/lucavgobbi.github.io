@@ -1,0 +1,12 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const description = "The page you’re looking for may have moved.";
+---
+<SiteLayout title="Page not found" description={description} notFound>
+  <header class="page-heading">
+    <h1>Page not found</h1>
+    <p class="lede">{description}</p>
+  </header>
+  <p><a href="/"><span aria-hidden="true">← </span>Back to home</a></p>
+</SiteLayout>

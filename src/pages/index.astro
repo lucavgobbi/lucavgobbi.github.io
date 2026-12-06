@@ -1,0 +1,112 @@
+---
+import PostList from "../components/PostList.astro";
+import ProjectGrid from "../components/ProjectGrid.astro";
+import { projects } from "../data/projects";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { getPublishedPosts } from "../lib/posts";
+
+const latest = (await getPublishedPosts()).slice(0, 5);
+const featured = projects.filter((project) => project.featured);
+const description = "I build software and write about what I learn along the way.";
+---
+<SiteLayout title="Luca Gobbi" description={description}>
+  <section class="hero" aria-labelledby="intro">
+    <div class="hero-copy">
+      <h1 id="intro">Luca Gobbi<span aria-hidden="true">.</span></h1>
+      <p>{description}</p>
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="latest">
+    <div class="section-heading">
+      <h2 id="latest">Latest posts</h2>
+      <a href="/posts/">All posts <span aria-hidden="true">→</span></a>
+    </div>
+    <PostList posts={latest} headingLevel="h3" />
+  </section>
+
+  {featured.length > 0 && (
+    <section class="home-section" aria-labelledby="featured">
+      <div class="section-heading">
+        <h2 id="featured">Featured projects</h2>
+        <a href="/projects/">All projects <span aria-hidden="true">→</span></a>
+      </div>
+      <ProjectGrid projects={featured} headingLevel="h3" />
+    </section>
+  )}
+</SiteLayout>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    isolation: isolate;
+    align-items: center;
+    min-height: clamp(15rem, 34vw, 21rem);
+    padding-block: 3rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 1rem 0 0 49%;
+    background:
+      repeating-radial-gradient(ellipse at 78% 60%, transparent 0 22px, var(--accent) 23px 24px),
+      radial-gradient(ellipse at 78% 60%, var(--accent-soft), transparent 68%);
+    mask-image: radial-gradient(ellipse at 78% 60%, #000, transparent 70%);
+    opacity: 0.24;
+    content: "";
+  }
+
+  .hero-copy {
+    padding-left: clamp(1rem, 3vw, 1.5rem);
+    border-left: 3px solid var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(3.1rem, 11vw, 7rem);
+    line-height: 0.95;
+    text-wrap: initial;
+  }
+
+  h1 span { color: var(--accent); }
+
+  p {
+    max-width: 33ch;
+    margin: 1.1rem 0 0;
+    color: var(--muted);
+    font-size: clamp(1.125rem, 3vw, 1.5rem);
+    line-height: 1.45;
+  }
+
+  .home-section {
+    margin-top: clamp(2.25rem, 6vw, 3.75rem);
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .section-heading h2 {
+    margin: 0;
+  }
+
+  .section-heading a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35em;
+    font-size: 0.9rem;
+    font-weight: 560;
+  }
+
+  @media (max-width: 35rem) {
+    .hero::after { inset-inline-start: 20%; opacity: 0.12; }
+  }
+</style>

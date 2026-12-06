@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import PostList from "../../components/PostList.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getPublishedPosts, tagSlug, type Post } from "../../lib/posts";
+
+export const getStaticPaths = (async () => {
+  const groups = new Map<string, { label: string; posts: Set<Post> }>();
+
+  for (const post of await getPublishedPosts()) {
+    for (const label of post.data.tags) {
+      const slug = tagSlug(label);
+      const group = groups.get(slug) ?? { label, posts: new Set<Post>() };
+      group.posts.add(post);
+      groups.set(slug, group);
+    }
+  }
+
+  return Array.from(groups, ([tag, { label, posts }]) => ({
+    params: { tag },
+    props: { label, posts: [...posts] },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { label, posts } = Astro.props;
+const description = `Posts tagged “${label}”.`;
+---
+<SiteLayout title={label} description={description}>
+  <header class="page-heading">
+    <h1>{label}</h1>
+    <p class="lede">{description}</p>
+  </header>
+  <PostList posts={posts} />
+</SiteLayout>

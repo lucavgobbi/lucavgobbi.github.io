@@ -1,0 +1,148 @@
+---
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/posts/", label: "Posts" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/about/", label: "About" },
+];
+
+const { pathname } = Astro.url;
+---
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="Luca Gobbi, home">
+      <img src="/favicon.svg" width="34" height="34" alt="" />
+      <span>Luca Gobbi</span>
+    </a>
+    <nav aria-label="Main navigation">
+      {links.map(({ href, label }) => {
+        const current = pathname === href;
+        const inSection = href !== "/" && pathname.startsWith(href);
+        return (
+          <a href={href} aria-current={current ? "page" : undefined} class:list={[{ active: current || inSection }]}>
+            {label}
+          </a>
+        );
+      })}
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
+      <span class="theme-light" aria-hidden="true">☼</span>
+      <span class="theme-dark" aria-hidden="true">☾</span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".theme-toggle");
+
+  if (toggle) {
+    const root = document.documentElement;
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
+    const update = () => toggle.setAttribute("aria-pressed", String(isDark()));
+
+    toggle.addEventListener("click", () => {
+      const theme = isDark() ? "light" : "dark";
+      root.dataset.theme = theme;
+      update();
+
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {
+        // The selected theme still applies when storage is unavailable.
+      }
+    });
+    system.addEventListener("change", update);
+    update();
+    toggle.hidden = false;
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.35rem, 2vw, 1.5rem);
+    min-height: 4.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-inline-end: auto;
+    color: var(--ink);
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.15rem, 1.15vw, 0.8rem);
+  }
+
+  nav a {
+    display: grid;
+    min-height: 2.5rem;
+    align-items: center;
+    padding-inline: clamp(0.25rem, 1vw, 0.65rem);
+    border-radius: 0.4rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 530;
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .theme-toggle {
+    display: grid;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .theme-toggle[hidden],
+  [aria-pressed="false"] .theme-dark,
+  [aria-pressed="true"] .theme-light {
+    visibility: hidden;
+  }
+
+  .theme-toggle span {
+    grid-area: 1 / 1;
+  }
+
+  @media (max-width: 31rem) {
+    .header-inner { min-height: 3.75rem; }
+    .brand span { display: none; }
+    nav a { font-size: 0.85rem; }
+  }
+</style>

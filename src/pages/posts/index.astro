@@ -1,0 +1,15 @@
+---
+import PostList from "../../components/PostList.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getPublishedPosts } from "../../lib/posts";
+
+const posts = await getPublishedPosts();
+const description = "Notes on software, projects, and things I’m learning.";
+---
+<SiteLayout title="Posts" description={description}>
+  <header class="page-heading">
+    <h1>Posts</h1>
+    <p class="lede">{description}</p>
+  </header>
+  <PostList posts={posts} />
+</SiteLayout>
