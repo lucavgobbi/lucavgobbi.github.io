@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import type { Project } from "../data/projects";
 
 interface Props {
@@ -9,20 +10,35 @@ interface Props {
 const { projects, headingLevel: Heading = "h2" } = Astro.props;
 ---
 <ul class="project-grid">
-  {projects.map(({ name, description, url, repo, tags }) => (
-    <li class="project">
-      <Heading>
-        <a class="project-title" href={url}>
-          {name}
-          <span class="project-arrow" aria-hidden="true">↗</span>
-        </a>
-      </Heading>
-      <p>{description}</p>
-      {(repo || tags?.length) && (
-        <div class="project-details">
-          {repo && <a href={repo} aria-label={`${name} source code`}>Source code</a>}
-          {tags && tags.length > 0 && <span class="meta">{tags.join(" · ")}</span>}
+  {projects.map(({ name, description, url, repo, tags, featured, image, imageAlt }) => (
+    <li class:list={["project", { "project--featured": featured }]}>
+      <div class="project-copy">
+        <Heading>
+          <a class="project-title" href={url}>
+            {name}
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+        </Heading>
+        <p>{description}</p>
+        {(repo || tags?.length) && (
+          <div class="project-details">
+            {repo && <a href={repo} aria-label={`${name} source code`}>Source code</a>}
+            {tags && tags.length > 0 && <span class="meta">{tags.join(" · ")}</span>}
+          </div>
+        )}
+      </div>
+      {image ? (
+        <div class="project-preview">
+          <Image
+            src={image}
+            alt={imageAlt ?? ""}
+            widths={[480, 768, 1200]}
+            sizes={featured ? "(max-width: 44rem) calc(100vw - 4rem), (max-width: 62rem) 58vw, 34rem" : "(max-width: 50rem) 90vw, 28rem"}
+            format="webp"
+          />
         </div>
+      ) : featured && (
+        <div class="project-preview project-preview--fallback" aria-hidden="true"></div>
       )}
     </li>
   ))}
@@ -42,11 +58,53 @@ const { projects, headingLevel: Heading = "h2" } = Astro.props;
     --card-padding: clamp(1.2rem, 4vw, 1.65rem);
     position: relative;
     min-width: 0;
-    padding: var(--card-padding);
     border: 1px solid var(--line);
     border-radius: 0.9rem;
     background: var(--surface);
     transition: transform 180ms ease, border-color 180ms ease;
+  }
+
+  .project--featured {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .project-copy {
+    align-content: center;
+    padding: var(--card-padding);
+  }
+
+  .project--featured .project-copy {
+    padding: clamp(1.4rem, 5vw, 3rem);
+  }
+
+  .project-preview {
+    display: grid;
+    align-content: center;
+    min-width: 0;
+    padding: clamp(0.65rem, 2vw, 1rem);
+    border-radius: 0 0 0.85rem 0.85rem;
+    background: var(--accent-soft);
+  }
+
+  .project--featured .project-preview {
+    border-radius: 0 0.85rem 0.85rem 0;
+  }
+
+  .project-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 0.55rem;
+  }
+
+  .project-preview--fallback {
+    min-height: 12rem;
+    background:
+      repeating-radial-gradient(ellipse at 72% 62%, transparent 0 18px, var(--line) 19px 20px),
+      var(--accent-soft);
   }
 
   .project:hover,
@@ -62,6 +120,10 @@ const { projects, headingLevel: Heading = "h2" } = Astro.props;
   h3 {
     margin: 0;
     font-size: 1.45rem;
+  }
+
+  .project--featured :is(h2, h3) {
+    font-size: clamp(1.75rem, 4vw, 2.6rem);
   }
 
   .project-title {
@@ -116,5 +178,10 @@ const { projects, headingLevel: Heading = "h2" } = Astro.props;
     display: inline-grid;
     align-items: center;
     min-height: 1.5rem;
+  }
+
+  @media (max-width: 44rem) {
+    .project--featured { grid-template-columns: minmax(0, 1fr); }
+    .project--featured .project-preview { border-radius: 0 0 0.85rem 0.85rem; }
   }
 </style>

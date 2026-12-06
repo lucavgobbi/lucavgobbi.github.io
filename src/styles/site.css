@@ -161,10 +161,18 @@ img { max-width: 100%; }
   background-color: light-dark(var(--shiki-light-bg, transparent), var(--shiki-dark-bg, transparent));
 }
 
-.prose table {
-  display: block;
+.prose .table-scroll {
+  margin-block: 1.5rem;
   overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+.prose table {
   border-collapse: collapse;
+}
+
+.prose :is(pre, .table-scroll):focus-visible {
+  outline-offset: 2px;
 }
 
 .prose :is(th, td) {
