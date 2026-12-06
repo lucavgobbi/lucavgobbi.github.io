@@ -16,6 +16,8 @@ pages.gobbi.fyi/
 
 Each project site owns its path prefix. Keep those paths free of this site's pages and static assets. After a build, `npm run check:reserved` checks every repository name listed in [`src/data/reserved-projects.json`](src/data/reserved-projects.json) and fails if the corresponding top-level file or directory exists in `dist/`.
 
+Reserve only project sites that share `pages.gobbi.fyi`. For an independently hosted project such as Vibe Poker Planning on Vercel, add its full URL to `src/data/projects.ts`.
+
 ### Add a GitHub Pages project site
 
 - [ ] In the project repository, set **Settings → Pages → Source** to **GitHub Actions** and set up its own deploy workflow.
@@ -97,12 +99,15 @@ Edit the `projects` array in [`src/data/projects.ts`](src/data/projects.ts).
 | Field | Type | Required | Purpose |
 | --- | --- | --- | --- |
 | `name` | String | Yes | Card title. |
-| `description` | String | Yes | Short card summary. |
+| `description` | String | Yes | One-sentence subtitle for the card. |
+| `summary` | String | No | Two or three sentences about the project for the Projects page. |
+| `highlights` | String array | No | Three to five short feature bullets for the Projects page. |
+| `stack` | String array | No | Technology labels for the Projects page. |
 | `url` | String | Yes | Absolute URL or a root-relative path such as `/retire-plan/`. |
 | `repo` | String | No | Source code URL. |
-| `tags` | String array | No | Labels shown on the card. |
-| `featured` | Boolean | No | Shows the project on the homepage and uses the larger card. |
-| `image` | Astro `ImageMetadata` | No | Imported screenshot. A featured card without one uses a decorative fallback. |
+| `tags` | String array | No | Other labels shown on the Projects page. |
+| `featured` | Boolean | No | Includes the project in the homepage's compact featured list. |
+| `image` | Astro `ImageMetadata` | No | Imported screenshot for the Projects page. A featured project without one uses a decorative fallback there. |
 | `imageAlt` | String | No | Describe what a meaningful screenshot shows. Leave empty for a decorative image. |
 
 To make a screenshot, build and preview the project in its own checkout. Open a representative screen with sample data in a desktop browser, capture the relevant area, and export it as a WebP about 1200 pixels wide. Save it in `src/assets/projects/`, import it in `projects.ts`, and set `image` and `imageAlt`.
