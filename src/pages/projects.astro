@@ -1,0 +1,14 @@
+---
+import ProjectGrid from "../components/ProjectGrid.astro";
+import { projects } from "../data/projects";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const description = "Software projects I build and share.";
+---
+<SiteLayout title="Projects" description={description}>
+  <header class="page-heading">
+    <h1>Projects</h1>
+    <p class="lede">{description}</p>
+  </header>
+  <ProjectGrid projects={projects} />
+</SiteLayout>
