@@ -2,14 +2,15 @@ import { visit } from "unist-util-visit";
 
 export function rehypeScrollableContent() {
   return (tree) => {
-    visit(tree, "element", (node, index, parent) => {
-      if (node.tagName === "pre") {
+    visit(tree, ["element", "mdxJsxFlowElement", "mdxJsxTextElement"], (node, index, parent) => {
+      const tagName = node.type === "element" ? node.tagName : node.name;
+      if (node.type === "element" && tagName === "pre") {
         node.properties.tabIndex = 0;
         node.properties.role = "region";
         node.properties.ariaLabel = "Code sample";
       }
 
-      if (node.tagName === "table" && parent && index !== undefined) {
+      if (tagName === "table" && parent && index !== undefined) {
         parent.children[index] = {
           type: "element",
           tagName: "div",
