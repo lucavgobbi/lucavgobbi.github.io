@@ -15,10 +15,10 @@ const { title, description } = frontmatter;
       {site.social.length > 0 && (
         <p>
           {"Find me on "}
-          {site.social.map(({ label, url }, index) => (
+          {site.social.map(({ label, url, me }, index) => (
             <>
               {index > 0 && (index === site.social.length - 1 ? " and " : ", ")}
-              <a href={url} rel="me noopener">{label}</a>
+              <a href={url} rel={me === false ? "noopener" : "me noopener"}>{label}</a>
             </>
           ))}
           {"."}

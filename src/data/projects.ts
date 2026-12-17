@@ -1,5 +1,7 @@
 import type { ImageMetadata } from "astro";
 import retirePlanPreview from "../assets/projects/retire-plan.webp";
+import bikeTrainerPreview from "../assets/projects/bike-trainer.webp";
+import virtualConciergePreview from "../assets/projects/virtual-concierge.webp";
 import vibePokerPreview from "../assets/projects/vibe-poker-planning.webp";
 
 export interface Project {
@@ -51,5 +53,39 @@ export const projects: Project[] = [
     featured: true,
     image: vibePokerPreview,
     imageAlt: "Vibe Poker Planning landing page with three deck choices and a room-link form.",
+  },
+  {
+    name: "Bike Trainer",
+    description: "A browser-based indoor cycling app for smart trainers.",
+    summary: "Pair a smart trainer, a power meter and a heart-rate strap over Web Bluetooth, then ride GPX routes in a 3D world or follow structured workouts. Everything stays in your browser, and simulated devices let you try it without hardware.",
+    highlights: [
+      "Ride GPX routes with the grade sent to your trainer",
+      "Follow structured workouts in ERG mode",
+      "Record rides and export them as FIT files",
+      "Low-poly 3D world generated from your route",
+    ],
+    stack: ["React", "TypeScript", "Three.js", "Web Bluetooth"],
+    url: "/bike-trainer/",
+    repo: "https://github.com/lucavgobbi/bike-trainer",
+    featured: true,
+    image: bikeTrainerPreview,
+    imageAlt: "Bike Trainer’s ride screen with simulated sensors, showing a low-poly 3D road, a route elevation profile and power, cadence, speed and heart-rate readouts.",
+  },
+  {
+    name: "Virtual Concierge",
+    description: "A cloud-based virtual concierge that replaces intercom keypads.",
+    summary: "Tenants call a phone number and enter a 5-digit code, and the system sends a DTMF tone to open the door. An admin dashboard manages intercoms, access codes, schedules and access logs.",
+    highlights: [
+      "Voice IVR flow built on Twilio",
+      "Access codes checked against per-code schedules",
+      "Database-backed rate limiting on attempts",
+      "Row-level security so users only see their own intercoms",
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase", "Twilio"],
+    url: "https://concierge.gobbi.fyi/",
+    repo: "https://github.com/lucavgobbi/virtual-concierge",
+    featured: true,
+    image: virtualConciergePreview,
+    imageAlt: "Virtual Concierge sign-in page asking for an email and password.",
   },
 ];

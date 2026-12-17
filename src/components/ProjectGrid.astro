@@ -62,6 +62,11 @@ const { projects, headingLevel: Heading = "h2", compact = false } = Astro.props;
                 Source code <span aria-hidden="true">↗</span>
               </a>
             )}
+            {repo && (
+              <a href="https://www.buymeacoffee.com/lucavgobbi" rel="noopener noreferrer" aria-label={`Buy me a coffee for ${name}`}>
+                Buy me a coffee <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
         ) : null}
       </li>
@@ -249,7 +254,7 @@ const { projects, headingLevel: Heading = "h2", compact = false } = Astro.props;
     min-height: 1.5rem;
   }
 
-  .project-details ul ~ a {
+  .project-details ul ~ a:first-of-type {
     margin-inline-start: auto;
   }
 
@@ -257,6 +262,6 @@ const { projects, headingLevel: Heading = "h2", compact = false } = Astro.props;
     .project--with-preview .project-overview,
     .project-highlights { grid-template-columns: minmax(0, 1fr); }
     .project-preview { border-radius: 0; }
-    .project-details ul ~ a { margin-inline-start: 0; }
+    .project-details ul ~ a:first-of-type { margin-inline-start: 0; }
   }
 </style>

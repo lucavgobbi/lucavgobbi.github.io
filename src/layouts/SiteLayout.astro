@@ -44,7 +44,7 @@ const image = new URL("/social-card.png", Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" href="/rss.xml" type="application/rss+xml" title={siteName} />
-    {social.map(({ url }) => <link rel="me" href={url} />)}
+    {social.filter(({ me }) => me !== false).map(({ url }) => <link rel="me" href={url} />)}
     <meta property="og:site_name" content={siteName} />
     <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:title" content={pageTitle} />
@@ -73,7 +73,7 @@ const image = new URL("/social-card.png", Astro.site);
       <div class="shell footer-inner">
         <span>{siteName}</span>
         <nav aria-label="Footer">
-          {social.map(({ label, url }) => <a href={url} rel="me noopener">{label}</a>)}
+          {social.map(({ label, url, me }) => <a href={url} rel={me === false ? "noopener" : "me noopener"}>{label}</a>)}
           <a href="/rss.xml">RSS</a>
         </nav>
       </div>

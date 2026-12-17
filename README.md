@@ -2,6 +2,8 @@
 
 A static Astro blog and portfolio for software notes and projects.
 
+[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=lucavgobbi&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/lucavgobbi)
+
 [Live site](https://pages.gobbi.fyi/) · [GitHub](https://github.com/lucavgobbi) · [LinkedIn](https://www.linkedin.com/in/lucavgobbi/)
 
 ## Domain and reserved paths
@@ -11,6 +13,7 @@ This repository is the GitHub Pages user site for `lucavgobbi` and owns the cust
 ```text
 pages.gobbi.fyi/
 |-- /              lucavgobbi/lucavgobbi.github.io
+|-- /bike-trainer/ lucavgobbi/bike-trainer
 `-- /retire-plan/  lucavgobbi/retire-plan
 ```
 
