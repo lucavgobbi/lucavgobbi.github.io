@@ -88,4 +88,19 @@ export const projects: Project[] = [
     image: virtualConciergePreview,
     imageAlt: "Virtual Concierge sign-in page asking for an email and password.",
   },
+  {
+    name: "Oh My Captain",
+    description: "A Claude Code plugin that coordinates a fleet of agents to execute a plan.",
+    summary: "The captain doesn't write or review code itself. It hands the work to sub-agents or to harnesses it starts in herdr (Claude, Codex, opencode), has the results reviewed and validated by different models, and keeps a record of everything in the repo.",
+    highlights: [
+      "Runs a plan through coding, review and validation",
+      "Reviews and validates work with different models",
+      "Consolidates lessons from every repo into one central memory",
+      "Optional terminal app for browsing lessons, memories and plans",
+    ],
+    stack: ["Python", "Claude Code", "Codex", "Textual"],
+    url: "https://github.com/lucavgobbi/oh-my-captain",
+    repo: "https://github.com/lucavgobbi/oh-my-captain",
+    featured: true,
+  },
 ];
